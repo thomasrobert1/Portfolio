@@ -35,8 +35,8 @@
   /* Rythme */
   --container: 1180px;
   --pad: clamp(20px, 5vw, 64px);
-  --radius: 14px;
-  --radius-sm: 8px;
+  --radius: 3px;
+  --radius-sm: 2px;
 
   --ease: cubic-bezier(.22,.61,.36,1);
 }
@@ -244,11 +244,6 @@ body.has-custom-cursor #trail-canvas{ display: block; }
   width: 6px; height: 6px;
   border-radius: 50%;
   background: var(--ink);
-  animation: pulse 2.6s ease-in-out infinite;
-}
-@keyframes pulse{
-  0%,100%{ opacity: 1; box-shadow: 0 0 0 0 rgba(244,243,239,.35); }
-  50%{ opacity: .5; box-shadow: 0 0 0 6px rgba(244,243,239,0); }
 }
 .eyebrow-alt{ color: var(--ink-dim); }
 .eyebrow-dark{ color: var(--paper-ink-dim); }
@@ -283,7 +278,7 @@ body.has-custom-cursor #trail-canvas{ display: block; }
   align-items: center;
   gap: 10px;
   padding: 14px 24px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: .85rem;
   letter-spacing: .01em;
@@ -436,6 +431,83 @@ body.has-custom-cursor #trail-canvas{ display: block; }
   color: var(--paper-ink-dim);
   margin-bottom: 18px;
 }
+.commitment-intro{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-left: 16px;
+  border-left: 2px solid var(--paper-ink);
+}
+.commitment-intro p{
+  font-size: .95rem;
+  color: var(--paper-ink-dim);
+  max-width: 54ch;
+}
+.commitment-intro p:first-child{
+  font-style: italic;
+  color: var(--paper-ink);
+}
+
+/* Parcours "Auditeur Conseil CNJE" : ligne horizontale avec une étape par rond,
+   pour casser la lecture purement linéaire de la liste à puces. */
+.commitment-track{
+  margin: 0 0 28px;
+  padding: 18px 20px;
+  border: 1px solid var(--paper-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper-elevated);
+}
+.commitment-track-label{
+  font-size: .78rem;
+  letter-spacing: .01em;
+  color: var(--paper-ink-dim);
+  margin-bottom: 16px;
+  max-width: 54ch;
+}
+.commitment-steps{
+  display: flex;
+  align-items: flex-start;
+}
+.commitment-step{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.commitment-step-dot{
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--paper-elevated);
+  border: 1.5px solid var(--paper-line-strong);
+  transition: background .3s, border-color .3s;
+}
+.commitment-step.is-done .commitment-step-dot{
+  background: var(--paper-ink);
+  border-color: var(--paper-ink);
+}
+.commitment-step-label{
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--paper-ink-dim);
+  white-space: nowrap;
+}
+.commitment-step.is-done .commitment-step-label{
+  color: var(--paper-ink);
+}
+.commitment-step-line{
+  flex: 1 1 auto;
+  height: 1px;
+  min-width: 24px;
+  margin: 5px 8px 0;
+  background: var(--paper-line-strong);
+}
+.commitment-step-line.is-done{
+  background: var(--paper-ink-dim);
+}
 .commitment-desc{
   font-size: .95rem;
   color: var(--paper-ink-dim);
@@ -554,13 +626,10 @@ body.has-custom-cursor #trail-canvas{ display: block; }
   border-radius: var(--radius);
   background: var(--paper);
   color: var(--paper-ink);
-  box-shadow: 0 22px 38px -26px rgba(0,0,0,.95);
-  transition: border-color .35s, box-shadow .35s, transform .35s var(--ease);
+  transition: border-color .35s;
 }
 .timeline-card:hover{
-  border-color: var(--paper-ink-dim);
-  box-shadow: 0 26px 44px -24px rgba(0,0,0,.95);
-  transform: translateY(-2px);
+  border-color: var(--paper-ink);
 }
 .timeline-date{
   font-family: var(--font-body);
@@ -596,7 +665,7 @@ body.has-custom-cursor #trail-canvas{ display: block; }
   letter-spacing: .02em;
   padding: 5px 11px;
   border: 1px solid var(--paper-line-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   color: var(--paper-ink-dim);
 }
 
@@ -627,7 +696,7 @@ body.has-custom-cursor #trail-canvas{ display: block; }
 }
 .filter-btn{
   padding: 10px 20px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--paper-line-strong);
   font-family: var(--font-mono);
   font-size: .82rem;
@@ -659,12 +728,10 @@ body.has-custom-cursor #trail-canvas{ display: block; }
   flex-direction: column;
   min-height: 240px;
   /* `opacity` est listée pour que l'apparition au scroll (.reveal) reste fluide */
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s, opacity .8s var(--ease);
+  transition: border-color .35s, opacity .8s var(--ease);
 }
 .project-card:hover{
-  transform: translateY(-4px);
-  box-shadow: 0 22px 40px -24px rgba(11,11,13,.28);
-  border-color: var(--paper-line-strong);
+  border-color: var(--paper-ink);
 }
 .project-card.is-hidden{ display: none; }
 
@@ -680,7 +747,7 @@ body.has-custom-cursor #trail-canvas{ display: block; }
   letter-spacing: .07em;
   text-transform: uppercase;
   padding: 5px 11px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
 }
 /* Les catégories se distinguent par le TRAIT, pas par la couleur */
 .label-academic{ background: var(--paper-ink); color: var(--paper); }
@@ -714,7 +781,7 @@ body.has-custom-cursor #trail-canvas{ display: block; }
   font-size: .7rem;
   padding: 4px 10px;
   border: 1px solid var(--paper-line);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   color: var(--paper-ink-dim);
 }
 /* Appel à l'action des cartes projet (la carte entière est un lien) */
@@ -900,7 +967,7 @@ body.has-custom-cursor #trail-canvas{ display: block; }
   text-transform: uppercase;
   padding: 5px 12px;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   color: var(--ink);
 }
 .pd-kicker-year{
@@ -998,7 +1065,7 @@ body.has-custom-cursor #trail-canvas{ display: block; }
   font-size: .7rem;
   padding: 4px 10px;
   border: 1px solid var(--paper-line);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   color: var(--paper-ink-dim);
 }
 .pd-links{
@@ -1230,12 +1297,10 @@ body.has-custom-cursor #trail-canvas{ display: block; }
   border: 1px solid var(--paper-line);
   border-radius: var(--radius);
   background: #fff;
-  transition: transform .35s var(--ease), border-color .35s, box-shadow .35s var(--ease);
+  transition: border-color .35s;
 }
 .pd-pager-card:hover{
-  transform: translateY(-3px);
-  border-color: var(--paper-line-strong);
-  box-shadow: 0 18px 34px -22px rgba(11,11,13,.28);
+  border-color: var(--paper-ink);
 }
 .pd-pager-card.is-next{ text-align: right; }
 .pd-pager-dir{
